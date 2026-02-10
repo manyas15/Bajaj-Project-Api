@@ -3,16 +3,15 @@ const axios = require("axios");
 
 const app = express();
 
-// Accept ANY JSON safely
 app.use(express.json({ strict: false }));
 
 const PORT = process.env.PORT || 8080;
 const EMAIL = "manya0819.be23@chitkara.edu.in";
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 
-// ======================
+
 // GET /health
-// ======================
+
 app.get("/health", (req, res) => {
   res.json({
     is_success: true,
@@ -20,14 +19,12 @@ app.get("/health", (req, res) => {
   });
 });
 
-// ======================
-// POST /bfhl (NO INVALID KEY POSSIBLE)
-// ======================
+// POST /bfhl 
+
 app.post("/bfhl", async (req, res) => {
   try {
     const body = req.body || {};
 
-    // Take first key automatically
     const key = Object.keys(body)[0];
     const value = body[key];
 
@@ -101,13 +98,10 @@ app.post("/bfhl", async (req, res) => {
         ?.split(/\s+/)[0] || "Answer";
 
   } catch (e) {
-    data = "Answer"; // universal fallback, NOT hardcoded to a city
+    data = "Answer"; 
   }
 }
 
-
-
-    // Unknown key → still SUCCESS
     else {
       data = value;
     }
